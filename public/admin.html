@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Rovic Fermin Ramos</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+	<script>
+		(function () {
+			try {
+				var saved = localStorage.getItem("portfolio-theme");
+				var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+				document.documentElement.setAttribute("data-theme", theme);
+			} catch (e) {}
+		})();
+	</script>
+	<link rel="stylesheet" href="/style.css">
+	<script src="/admin.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="/">
+				<span class="brand-mark">RR</span>
+				<span>Portfolio CMS<span class="brand-dot">.</span></span>
+			</a>
+			<div class="nav-group">
+				<a class="btn btn-secondary btn-sm" href="/">← View Portfolio</a>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+			</div>
+		</div>
+	</header>
+
+	<main class="admin-main">
+		<div class="container">
+			<section class="login-box" id="login-panel">
+				<p class="section-label">Admin Authentication</p>
+				<h1>Sign in to CMS</h1>
+				<p>Manage portfolio profile, projects, skills, resume items, and contact messages via the REST API.</p>
+				<div class="alert alert-error" id="login-error" role="alert" hidden></div>
+				<form class="form-grid" id="login-form">
+					<div class="field">
+						<label for="login-user">Username</label>
+						<input id="login-user" name="username" autocomplete="username" required>
+					</div>
+					<div class="field">
+						<label for="login-pass">Password</label>
+						<input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+					</div>
+					<button class="btn btn-primary" type="submit">Sign In</button>
+				</form>
+			</section>
+
+			<section id="admin-app" hidden>
+				<div class="admin-topbar">
+					<div>
+						<p class="section-label">Content Management</p>
+						<h1>Portfolio Dashboard</h1>
+					</div>
+					<div style="display:flex; gap:10px; align-items:center;">
+						<a class="btn btn-secondary btn-sm" href="/api/health" target="_blank" rel="noopener noreferrer">API Health ↗</a>
+						<button class="btn btn-secondary btn-sm" id="sign-out-btn" type="button">Sign Out</button>
+					</div>
+				</div>
+
+				<div class="alert alert-success" id="admin-status" role="status" hidden></div>
+				<div class="alert alert-error" id="admin-error" role="alert" hidden></div>
+
+				<div class="admin-tabs" id="admin-tabs" role="tablist">
+					<button class="tab-btn active" data-tab="profile" type="button">Profile &amp; Photo</button>
+					<button class="tab-btn" data-tab="projects" type="button">Projects</button>
+					<button class="tab-btn" data-tab="skills" type="button">Skills</button>
+					<button class="tab-btn" data-tab="experience" type="button">Experience</button>
+					<button class="tab-btn" data-tab="education" type="button">Education</button>
+					<button class="tab-btn" data-tab="certifications" type="button">Programs &amp; Events</button>
+					<button class="tab-btn" data-tab="messages" type="button">Messages <span id="unread-badge" class="badge-unread" hidden>0</span></button>
+				</div>
+
+				<div id="tab-content"></div>
+			</section>
+		</div>
+	</main>
+</body>
+</html>

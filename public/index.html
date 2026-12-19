@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Rovic Fermin Ramos, BS Computer Science student at Western Mindanao State University.">
+  <title>Rovic Fermin Ramos - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" id="brand-initials">RR</span>
+        <span class="brand-text"><span id="brand-name">Rovic Ramos</span><span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="main-nav" id="main-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#resume">Experience</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-admin" href="/admin.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Admin
+          </a>
+        </nav>
+
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="alert alert-error" id="site-error" role="alert" hidden></div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy hero-animate">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="profile-title">BS Computer Science Student</span>
+          </p>
+          <h1 class="hero-title" id="profile-name">Rovic Fermin Ramos</h1>
+          <p class="hero-headline" id="profile-headline">Full-stack web, Android development, and database design.</p>
+          <p class="hero-summary" id="profile-summary">
+            3rd-year Computer Science student at Western Mindanao State University. I build web apps, Android games, and structured databases, and like tinkering with low-level systems and machine learning.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              View Projects
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Contact Me
+            </a>
+            <a class="btn btn-ghost" id="hero-github" href="https://github.com/RovicRamos" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              GitHub
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="meta-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <span class="meta-label">Location</span>
+                <span class="meta-value" id="hero-location">Zamboanga City, Philippines</span>
+              </div>
+            </div>
+            <div class="hero-meta-item">
+              <span class="meta-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <div>
+                <span class="meta-label">Email</span>
+                <a class="meta-value" id="hero-email" href="mailto:rovicramosfermin@gmail.com">rovicramosfermin@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="portrait-card hero-animate hero-animate-delay" aria-label="Profile photo">
+          <div class="portrait-frame">
+            <img class="portrait-img" id="profile-image" src="/uploads/profile-rovic.jpg" alt="Rovic Fermin Ramos">
+            <div class="portrait-fallback" id="profile-fallback" hidden aria-hidden="true">RR</div>
+          </div>
+          <div class="portrait-caption">
+            <span class="caption-badge">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              WMSU · BSCS
+            </span>
+            <span id="portrait-location">Zamboanga City</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-label">About</p>
+            <h2 class="section-title" id="about-title">A bit about what I build</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal" id="about-text"></div>
+          <div class="focus-grid">
+            <div class="focus-card reveal" style="--delay: 40ms">
+              <div class="focus-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <strong>Full-Stack Web</strong>
+              <span>PHP, Laravel, Django, REST APIs, and responsive UIs.</span>
+            </div>
+            <div class="focus-card reveal" style="--delay: 90ms">
+              <div class="focus-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <strong>Android Apps</strong>
+              <span>Native Kotlin apps with Android SDK, XML, and Gradle.</span>
+            </div>
+            <div class="focus-card reveal" style="--delay: 140ms">
+              <div class="focus-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <strong>Database Design</strong>
+              <span>EER modeling, normalized MySQL schemas, and PDO.</span>
+            </div>
+            <div class="focus-card reveal" style="--delay: 190ms">
+              <div class="focus-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <strong>Systems &amp; ML</strong>
+              <span>x86-64 assembly, game modding, EDA, and regression models.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-label">Skills</p>
+            <h2 class="section-title">Tech stack &amp; tools</h2>
+          </div>
+          <span class="section-count" id="skills-count">0 skills</span>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-label">Projects</p>
+            <h2 class="section-title">Things I've worked on</h2>
+          </div>
+          <span class="section-count" id="projects-count">0 projects</span>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="resume" class="section section-subtle">
+      <div class="container">
+        <div class="resume-grid">
+          <div>
+            <div class="section-header reveal">
+              <div>
+                <p class="section-label">Education</p>
+                <h2 class="section-title">School</h2>
+              </div>
+            </div>
+            <div class="timeline" id="education-list"></div>
+          </div>
+          <div>
+            <div class="section-header reveal">
+              <div>
+                <p class="section-label">Experience</p>
+                <h2 class="section-title">OJT &amp; programs</h2>
+              </div>
+            </div>
+            <div class="timeline" id="experience-list"></div>
+          </div>
+        </div>
+
+        <div class="certs-wrapper">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-label">Events &amp; Programs</p>
+              <h2 class="section-title">Certifications &amp; sessions</h2>
+            </div>
+          </div>
+          <div class="certs-grid" id="certifications-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Get in touch</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="contact-lead">
+              Feel free to reach out for OJT opportunities, project collaborations, or questions about my work.
+            </p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-row-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <span class="meta-label">Email</span>
+                  <a id="contact-email" href="mailto:rovicramosfermin@gmail.com">rovicramosfermin@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-row" id="contact-phone-row">
+                <span class="contact-row-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="meta-label">Phone</span>
+                  <a id="contact-phone" href="tel:09663258424">09663258424</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <span class="meta-label">Location</span>
+                  <span id="contact-location">Zamboanga City, Philippines</span>
+                </div>
+              </div>
+              <div class="contact-row" id="contact-socials-row">
+                <span class="contact-row-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="meta-label">Links</span>
+                  <div class="project-links" id="contact-socials"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card reveal" id="contact-form">
+            <div class="alert alert-success" id="contact-success" role="status" hidden></div>
+            <div class="alert alert-error" id="contact-error" role="alert" hidden></div>
+            <div class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="sender_name">Name</label>
+                  <input id="sender_name" name="sender_name" placeholder="Your name" required maxlength="120">
+                </div>
+                <div class="field">
+                  <label for="sender_email">Email</label>
+                  <input id="sender_email" name="sender_email" type="email" placeholder="you@example.com" required maxlength="150">
+                </div>
+              </div>
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" placeholder="What is this about?" maxlength="160">
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message..." required maxlength="4000"></textarea>
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit" id="contact-submit">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                  Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="copyright-year">2026</span> <span id="footer-name">Rovic Fermin Ramos</span></span>
+      <div class="footer-links">
+        <a href="/api" target="_blank" rel="noopener noreferrer">REST API</a>
+        <a href="/admin.html">Admin</a>
+        <a href="#top" class="back-to-top">
+          Top
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

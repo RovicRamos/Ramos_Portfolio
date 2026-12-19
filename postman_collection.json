@@ -1,0 +1,852 @@
+{
+  "info": {
+    "name": "Rovic Ramos Portfolio REST API",
+    "description": "Complete REST API test collection for Rovic Fermin Ramos's Portfolio.\n\nQuick Start:\n1. Open the collection's Variables tab and set `base_url` to either `http://localhost:8888` (local dev) or your deployed Netlify URL (e.g. `https://your-site.netlify.app`).\n2. Check `admin_username` (default: `admin`) and `admin_password` (default: `portfolio2026`), or set `auth_token` to your `API_TOKEN`.\n3. Click Run Collection — every endpoint is tested and all temporary records created during the run are automatically cleaned up.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8888" },
+    { "key": "admin_username", "value": "admin" },
+    { "key": "admin_password", "value": "portfolio2026" },
+    { "key": "auth_token", "value": "rovic-portfolio-api-token-2026" },
+    { "key": "orig_headline", "value": "" },
+    { "key": "project_id", "value": "1" },
+    { "key": "skill_id", "value": "1" },
+    { "key": "experience_id", "value": "1" },
+    { "key": "education_id", "value": "1" },
+    { "key": "cert_id", "value": "1" },
+    { "key": "message_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "0. Health & Public Overview",
+      "item": [
+        {
+          "name": "GET API Index",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Lists API endpoints', () => pm.expect(body.data).to.have.property('endpoints'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Health status is ok', () => pm.expect(body.data.status).to.eql('ok'));",
+                  "pm.test('Database/storage connected', () => pm.expect(body.data.database_connected).to.eql(true));",
+                  "pm.test('Counts present', () => {",
+                  "  pm.expect(body.data.counts).to.have.property('projects');",
+                  "  pm.expect(body.data.counts).to.have.property('skills');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Full Public Portfolio",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/portfolio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Contains all portfolio sections', () => {",
+                  "  pm.expect(body.data.profile.full_name).to.include('Rovic');",
+                  "  pm.expect(body.data.projects).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(body.data.skills).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(body.data.education).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(body.data.experience).to.be.an('array').and.not.be.empty;",
+                  "  pm.expect(body.data.certifications).to.be.an('array').and.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "POST Login (Get Bearer Token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns Bearer token', () => {",
+                  "  pm.expect(body.data.token).to.be.a('string').and.not.be.empty;",
+                  "  pm.expect(body.data.token_type).to.eql('Bearer');",
+                  "});",
+                  "pm.collectionVariables.set('auth_token', body.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Verify Current Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Token is valid', () => pm.expect(pm.response.json().data.authenticated).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Profile",
+      "item": [
+        {
+          "name": "GET Profile",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const profile = pm.response.json().data;",
+                  "pm.test('Profile has email and name', () => {",
+                  "  pm.expect(profile.full_name).to.be.a('string');",
+                  "  pm.expect(profile.email).to.include('@');",
+                  "});",
+                  "pm.collectionVariables.set('orig_headline', profile.headline);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Update Profile Headline",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headline\": \"Updated via Postman API test\"\n}"
+            },
+            "url": "{{base_url}}/api/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Headline updated', () => pm.expect(pm.response.json().data.headline).to.eql('Updated via Postman API test'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Restore Original Headline",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headline\": \"{{orig_headline}}\"\n}"
+            },
+            "url": "{{base_url}}/api/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Headline restored', () => pm.expect(pm.response.json().data.headline).to.eql(pm.collectionVariables.get('orig_headline')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Projects CRUD",
+      "item": [
+        {
+          "name": "GET List Projects",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/projects"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns projects array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_title\": \"Postman Test Project\",\n  \"role\": \"Backend Developer\",\n  \"status\": \"prototype\",\n  \"period\": \"2026\",\n  \"description\": \"Temporary project created by Postman runner to verify POST/GET/PUT/PATCH/DELETE.\",\n  \"tools\": \"Node.js, Netlify Functions, REST\",\n  \"repo_link\": \"https://github.com/RovicRamos\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/projects"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const item = pm.response.json().data;",
+                  "pm.test('Returns created ID', () => pm.expect(item.id).to.be.a('number'));",
+                  "pm.collectionVariables.set('project_id', String(item.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Single Project",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/projects/{{project_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Matches created title', () => pm.expect(pm.response.json().data.project_title).to.eql('Postman Test Project'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Replace Project",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_title\": \"Postman Updated Project\",\n  \"role\": \"Full-Stack Developer\",\n  \"status\": \"completed\",\n  \"period\": \"2026\",\n  \"description\": \"Updated via PUT request.\",\n  \"tools\": \"PHP, MySQL, JavaScript\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/projects/{{project_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Title replaced', () => pm.expect(pm.response.json().data.project_title).to.eql('Postman Updated Project'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Project Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"live\"\n}"
+            },
+            "url": "{{base_url}}/api/projects/{{project_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Status patched to live', () => pm.expect(pm.response.json().data.status).to.eql('live'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Project (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/projects/{{project_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Deleted flag true', () => pm.expect(pm.response.json().data.deleted).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Skills CRUD",
+      "item": [
+        {
+          "name": "GET List Skills",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/skills"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns skills array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create Skill",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skill_name\": \"Docker (Test)\",\n  \"category\": \"Tools & Environments\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/skills"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('skill_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Update Skill",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skill_name\": \"Docker Compose (Test)\"\n}"
+            },
+            "url": "{{base_url}}/api/skills/{{skill_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Skill renamed', () => pm.expect(pm.response.json().data.skill_name).to.eql('Docker Compose (Test)'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Skill (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/skills/{{skill_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Deleted', () => pm.expect(pm.response.json().data.deleted).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Experience, Education & Certifications",
+      "item": [
+        {
+          "name": "POST Create Experience",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"job_title\": \"API QA Tester (Temp)\",\n  \"company\": \"WMSU Lab\",\n  \"period\": \"2026\",\n  \"location\": \"Zamboanga City\",\n  \"description\": \"Created during automated Postman verification.\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/experience"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('experience_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Experience (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/experience/{{experience_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create Education",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school\": \"Sample Senior High School\",\n  \"degree\": \"STEM Strand\",\n  \"period\": \"2021 - 2023\",\n  \"location\": \"Zamboanga City\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/education"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('education_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Education (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/education/{{education_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create Certification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman API Fundamentals (Temp)\",\n  \"issuer\": \"Postman\",\n  \"period\": \"2026\",\n  \"details\": \"Temporary record for CRUD verification.\",\n  \"sort_order\": 99\n}"
+            },
+            "url": "{{base_url}}/api/certifications"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('cert_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Certification (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/certifications/{{cert_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Contact Messages",
+      "item": [
+        {
+          "name": "POST Submit Public Contact Message",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sender_name\": \"Professor Demo\",\n  \"sender_email\": \"professor@wmsu.edu.ph\",\n  \"subject\": \"Postman API Verification\",\n  \"message\": \"Testing the public contact form endpoint.\"\n}"
+            },
+            "url": "{{base_url}}/api/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const msg = pm.response.json().data;",
+                  "pm.test('Starts unread', () => pm.expect(msg.is_read).to.eql(0));",
+                  "pm.collectionVariables.set('message_id', String(msg.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET List Messages (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns messages array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Mark Message as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_read\": true\n}"
+            },
+            "url": "{{base_url}}/api/messages/{{message_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Marked as read', () => pm.expect(pm.response.json().data.is_read).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Message (Cleanup)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/messages/{{message_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Error Handling & Security",
+      "item": [
+        {
+          "name": "401 Unauthorized — Missing Token",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skill_name\": \"Unauthorized Skill\",\n  \"category\": \"Languages\"\n}"
+            },
+            "url": "{{base_url}}/api/skills"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejects with 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Returns error envelope', () => pm.expect(pm.response.json()).to.have.property('error'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Unauthorized — Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "wrong-token-12345", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejects with 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Bad Request — Invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ invalid json"
+            },
+            "url": "{{base_url}}/api/skills"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns 400 Bad Request', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 Unprocessable Entity — Missing Required Fields",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_title\": \"\"\n}"
+            },
+            "url": "{{base_url}}/api/projects"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Lists invalid fields', () => pm.expect(pm.response.json().error).to.have.property('fields'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found — Nonexistent Project ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/projects/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns 404 Not Found', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "405 Method Not Allowed — DELETE on /api/health",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns 405 Method Not Allowed', () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
